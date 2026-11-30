@@ -1,6 +1,5 @@
 #include "dynamic_m.h"
 #include <malloc.h>
-#include <stdbool.h>
 
 void Create(int ***x, int n, int m) {
     *x = (int **)malloc(n * sizeof(int *));
@@ -21,7 +20,7 @@ void Vvod(FILE *in, int **x, int n, int m) {
 
 void Vivod(FILE *out, int **x, int n, int m) {
     fprintf(out, "==================================\n");
-    fprintf(out, "Исходный массив:\n");
+    fprintf(out, "РСЃС…РѕРґРЅС‹Р№ РјР°СЃСЃРёРІ:\n");
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             fprintf(out, "%4i ", x[i][j]);
@@ -54,10 +53,31 @@ int poisk_str(int **x, int n, int m) {
     return i;
 }
 
+// Р—Р°С‰РёС‚Р°
+void est_vse_otr(int **x, int n, int m, bool *fl) {
+    *fl = false;
+    int i = 0;
+    while (i < n && !(*fl)) {
+        *fl = true;
+        int j = 0;
+        while (j < m && *fl) {
+            if (x[i][j] >= 0) {
+                *fl = false;
+            } else {
+                j++;
+            }
+        }
+        if (!(*fl)) {
+            i++;
+        }
+    }
+    return;
+}
+
 void Ochistka(int ***x, int n) {
     for (int i = 0; i < n; i++) {
         free((*x)[i]);
     }
-    free((*x));
+    free(*x);
     return;
 }
